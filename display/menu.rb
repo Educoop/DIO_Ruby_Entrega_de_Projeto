@@ -1,7 +1,6 @@
 require_relative "operacoes_de_tela"
-require_relative "../core/cadastro"
 
-def iniciar_menu(produtos)
+def iniciar_menu
   loop do
     mensagem("Bem-vindo ao sistema de estoque", "green", false, false)
     mensagem("===== Escolha uma das opções abaixo: =====","yellow", false, false)
@@ -17,16 +16,13 @@ def iniciar_menu(produtos)
     case opcoes
     when 1
       mensagem("Cadastro", "blue",true, true, 0.5)
-      cadastrar(produtos)
+      CadastrarProduto.new.cadastrar_produto()
     when 2
       mensagem("Lista", "blue",true, true, 0.5)
-      listar(produtos)
-      puts "\n Pressione Enter para continuar..."
-      gets
-      limpar_tela
+      Listar.new.listar()
     when 3
       mensagem("Retirada", "blue",true, true, 0.5)
-      retirar(produtos)
+      RetirarProdutos.new.retirar()
     when 4
       limpar_tela
       mensagem("Volte sempre", "green")
